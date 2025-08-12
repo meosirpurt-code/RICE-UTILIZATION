@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rice Stock Calculator (Classes I–X)</title>
+  <style>
+    :root{--bg:#f6f8fb;--card:#ffffff;--muted:#6b7280;--accent:#0b76ef;--shadow:0 6px 18px rgba(12, 40, 80, 0.06)}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{margin:0;background:linear-gradient(180deg,#eef4ff 0%,var(--bg) 60%);color:#0f172a}
+    .wrap{max-width:980px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+    .card h2{margin:0 0 8px;font-size:15px}
+    label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+    input[type=number]{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8;font-size:14px}
+    .row{display:flex;gap:10px}
+    .row > *{flex:1}
+    .results{margin-top:10px;padding-top:10px;border-top:1px dashed #eef2f7}
+    .result-line{display:flex;justify-content:space-between;padding:6px 0}
+    .muted{color:var(--muted);font-size:13px}
+    .big{font-weight:600}
+    footer{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    button{background:var(--accent);color:#fff;border:0;padding:10px 12px;border-radius:10px;cursor:pointer}
+    button.ghost{background:transparent;color:var(--accent);border:1px solid #d7e8ff}
+    .small{font-size:13px;padding:8px 10px;border-radius:8px}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Rice Stock Calculator — Classes I to X</h1>
+        <p class="lead">Auto-calculates totals, closing balances and rice required for next month. Data saves automatically on your device.</p>
+      </div>
+      <div class="muted">Rates: I–V = 0.100 kg/day, VI–X = 0.150 kg/day</div>
+    </header>
+
+    <div class="card">
+      <label>Number of working days in the month</label>
+      <input id="workingDays" type="number" min="0" value="22" />
+      <div class="note">Change working days and the values below will update automatically.</div>
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+      <!-- Groups -->
+      <section class="card" id="group1">
+        <h2>Classes I – V</h2>
+        <label>Total Enrollment</label>
+        <input type="number" min="0" step="1" id="g1_enrollment" />
+        <div class="row">
+          <div>
+            <label>Rice Opening Balance (kg)</label>
+            <input type="number" min="0" step="0.001" id="g1_open" />
+          </div>
+          <div>
+            <label>Rice Received (kg)</label>
+            <input type="number" min="0" step="0.001" id="g1_received" />
+          </div>
+        </div>
+        <div class="results">
+          <div class="result-line"><div class="muted">Total Rice (kg)</div><div id="g1_total" class="big">0.000</div></div>
+          <label>Rice Used (kg)</label>
+          <input type="number" min="0" step="0.001" id="g1_used" />
+          <div class="result-line"><div class="muted">Closing Balance (kg)</div><div id="g1_closing" class="big">0.000</div></div>
+          <div class="result-line"><div class="muted">Rice Required for Next Month (kg)</div><div id="g1_required" class="big">0.000</div></div>
+        </div>
+      </section>
+      <section class="card" id="group2">
+        <h2>Classes VI – VIII</h2>
+        <label>Total Enrollment</label>
+        <input type="number" min="0" step="1" id="g2_enrollment" />
+        <div class="row">
+          <div>
+            <label>Rice Opening Balance (kg)</label>
+            <input type="number" min="0" step="0.001" id="g2_open" />
+          </div>
+          <div>
+            <label>Rice Received (kg)</label>
+            <input type="number" min="0" step="0.001" id="g2_received" />
+          </div>
+        </div>
+        <div class="results">
+          <div class="result-line"><div class="muted">Total Rice (kg)</div><div id="g2_total" class="big">0.000</div></div>
+          <label>Rice Used (kg)</label>
+          <input type="number" min="0" step="0.001" id="g2_used" />
+          <div class="result-line"><div class="muted">Closing Balance (kg)</div><div id="g2_closing" class="big">0.000</div></div>
+          <div class="result-line"><div class="muted">Rice Required for Next Month (kg)</div><div id="g2_required" class="big">0.000</div></div>
+        </div>
+      </section>
+      <section class="card" id="group3">
+        <h2>Classes IX – X</h2>
+        <label>Total Enrollment</label>
+        <input type="number" min="0" step="1" id="g3_enrollment" />
+        <div class="row">
+          <div>
+            <label>Rice Opening Balance (kg)</label>
+            <input type="number" min="0" step="0.001" id="g3_open" />
+          </div>
+          <div>
+            <label>Rice Received (kg)</label>
+            <input type="number" min="0" step="0.001" id="g3_received" />
+          </div>
+        </div>
+        <div class="results">
+          <div class="result-line"><div class="muted">Total Rice (kg)</div><div id="g3_total" class="big">0.000</div></div>
+          <label>Rice Used (kg)</label>
+          <input type="number" min="0" step="0.001" id="g3_used" />
+          <div class="result-line"><div class="muted">Closing Balance (kg)</div><div id="g3_closing" class="big">0.000</div></div>
+          <div class="result-line"><div class="muted">Rice Required for Next Month (kg)</div><div id="g3_required" class="big">0.000</div></div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <button id="exportCsv" class="small">Export CSV</button>
+      <button id="printBtn" class="small ghost">Print / Save PDF</button>
+      <button id="resetBtn" class="small ghost">Reset</button>
+    </footer>
+  </div>
+
+  <script>
+    const RATES = { g1:0.100, g2:0.150, g3:0.150 };
+    function $(id){return document.getElementById(id)}
+    function toNum(v){return Number.isFinite(parseFloat(v))?parseFloat(v):0;}
+    function round3(v){return Math.round((v+Number.EPSILON)*1000)/1000;}
+
+    function calculateGroup(prefix, rate){
+      const enrollment = toNum($(prefix+"_enrollment").value);
+      const open = toNum($(prefix+"_open").value);
+      const received = toNum($(prefix+"_received").value);
+      const used = toNum($(prefix+"_used").value);
+      const workingDays = toNum($("workingDays").value);
+      const totalRice = open + received;
+      const closing = totalRice - used;
+      const requiredRaw = (workingDays * enrollment * rate) - closing;
+      const required = requiredRaw>0?requiredRaw:0;
+      $(prefix+"_total").textContent = round3(totalRice).toFixed(3);
+      $(prefix+"_closing").textContent = round3(closing).toFixed(3);
+      $(prefix+"_required").textContent = round3(required).toFixed(3);
+      return {enrollment,open,received,totalRice,used,closing,required};
+    }
+
+    function recalcAll(){
+      const g1 = calculateGroup('g1', RATES.g1);
+      const g2 = calculateGroup('g2', RATES.g2);
+      const g3 = calculateGroup('g3', RATES.g3);
+      saveState();
+      return {g1,g2,g3,workingDays:toNum($('workingDays').value)};
+    }
+
+    // Auto-save to localStorage
+    function saveState(){
+      const state = {};
+      document.querySelectorAll('input').forEach(inp=>{state[inp.id] = inp.value;});
+      localStorage.setItem('riceCalcState', JSON.stringify(state));
+    }
+    function loadState(){
+      const saved = localStorage.getItem('riceCalcState');
+      if(saved){
+        const state = JSON.parse(saved);
+        for(const id in state){if($(id)) $(id).value = state[id];}
+      }
+    }
+
+    document.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcAll));
+
+    $('exportCsv').addEventListener('click', ()=>{
+      const state = recalcAll();
+      const rows = [
+        ['Group','Enrollment','Opening(kg)','Received(kg)','TotalRice(kg)','Used(kg)','Closing(kg)','RequiredNextMonth(kg)'],
+        ['I-V', state.g1.enrollment, state.g1.open, state.g1.received, round3(state.g1.totalRice), state.g1.used, round3(state.g1.closing), round3(state.g1.required)],
+        ['VI-VIII', state.g2.enrollment, state.g2.open, state.g2.received, round3(state.g2.totalRice), state.g2.used, round3(state.g2.closing), round3(state.g2.required)],
+        ['IX-X', state.g3.enrollment, state.g3.open, state.g3.received, round3(state.g3.totalRice), state.g3.used, round3(state.g3.closing), round3(state.g3.required)],
+      ];
+      const csv = rows.map(r => r.map(c => '"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');a.href=url;a.download='rice_stock_report.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    });
+
+    $('printBtn').addEventListener('click', ()=> window.print());
+
+    $('resetBtn').addEventListener('click', ()=>{
+      if(!confirm('Reset all fields?')) return;
+      document.querySelectorAll('input[type=number]').forEach(i=>{
+        if(i.id==='workingDays') i.value=22; else i.value=0;
+      });
+      saveState();
+      recalcAll();
+    });
+
+    loadState();
+    recalcAll();
+  </script>
+</body>
+</html>
